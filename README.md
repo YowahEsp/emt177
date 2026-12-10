@@ -27,6 +27,8 @@ Horario de la línea: de 6:00 a 23:05.
 
     functions/api/estado.js   login, consulta a la API de EMT y normalización
     publico/index.html        el panel: una sola página, sin dependencias
+    resolver_emt.py           utilidad suelta: lista el itinerario oficial de
+                              cualquier línea con sus IDs de parada
 
 Toda la lógica vive en la Pages Function, que responde en `/api/estado` del mismo
 dominio del panel. No hay Worker aparte, así que no hace falta wrangler: se
