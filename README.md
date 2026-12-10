@@ -1,7 +1,12 @@
-# emt177
+# emt177 — la tartana 177
 
 Panel de tiempos de la línea 177 de la EMT de Madrid, pensado para consultarlo
 desde el móvil.
+
+El color del panel viene del cielo de la portada de *Serenity Falls*, de C. J.
+Tudor, muestreado directamente de la imagen. La cabecera va en Poppins Thin,
+recortada a los caracteres que usa e incrustada en el propio HTML: la página no
+pide nada a ningún servidor externo, ni fuentes ni scripts.
 
 Hermano de [emt44](https://github.com/yowahesp/emt44), pero **independiente**: su
 propio repositorio, su propio proyecto de Cloudflare y sus propias credenciales.
