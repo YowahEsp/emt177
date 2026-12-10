@@ -1,0 +1,19 @@
+{
+  // Worker con archivos estaticos: sirve el panel desde ./publico y
+  // atiende /api/estado con el codigo de src/index.js. Un solo artefacto.
+  "name": "emt177",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  "assets": {
+    "directory": "./publico",
+    "binding": "ASSETS"
+  },
+
+  // Cachea el token de EMT entre peticiones. Namespace propio del 177.
+  "kv_namespaces": [
+    { "binding": "KV", "id": "526e0e8391d544d9a209dc1a09e6cc2f" }
+  ],
+
+  "observability": { "enabled": true }
+}

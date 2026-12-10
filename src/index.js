@@ -1,17 +1,17 @@
 /**
  * Panel de la linea 177 (EMT Madrid).
  *
- * Toda la logica vive en esta Pages Function, que responde en /api/estado
- * del propio dominio del panel. No hay Worker aparte: un solo proyecto,
- * un solo despliegue, y el navegador nunca habla con un tercer dominio.
+ * Un unico Worker sirve el panel (los ficheros de ./publico) y atiende
+ * /api/estado en ese mismo dominio. El navegador nunca habla con un
+ * tercer dominio, y no hace falta wrangler en local: se despliega solo
+ * con cada git push.
  *
  * Respuesta:
  *   { ts, ida: { sale: {...}, llega: {...} }, vuelta: {...} }
  *
- * Configuracion en el panel de Cloudflare Pages:
- *   Variables de entorno:  EMT_EMAIL, EMT_PASSWORD   (como secretos)
- *   KV namespace binding:  KV                        (opcional pero
- *                          recomendado: cachea el token entre peticiones)
+ * El binding KV y la carpeta de assets se declaran en wrangler.jsonc.
+ * Las credenciales van aparte, como secretos del Worker en el panel:
+ *   EMT_EMAIL, EMT_PASSWORD
  */
 
 const BASE = "https://openapi.emtmadrid.es";
@@ -37,7 +37,19 @@ const CENTINELA = 3600;
 // Por encima de este horizonte el panel dice "+20 min" en vez de una cifra.
 const HORIZONTE = 20 * 60;
 
-export async function onRequest({ request, env }) {
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/estado") return estado(request, env);
+    // Los assets se sirven antes de llegar aqui; esto es la red de
+    // seguridad por si esa precedencia cambia.
+    return env.ASSETS
+      ? env.ASSETS.fetch(request)
+      : new Response("No encontrado", { status: 404 });
+  },
+};
+
+async function estado(request, env) {
   const cabeceras = {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",

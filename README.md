@@ -25,35 +25,39 @@ Horario de la línea: de 6:00 a 23:05.
 
 ## Estructura
 
-    functions/api/estado.js   login, consulta a la API de EMT y normalización
+    wrangler.jsonc            configuración del Worker: assets y binding de KV
+    src/index.js              login, consulta a la API de EMT y normalización
     publico/index.html        el panel: una sola página, sin dependencias
     resolver_emt.py           utilidad suelta: lista el itinerario oficial de
                               cualquier línea con sus IDs de parada
 
-Toda la lógica vive en la Pages Function, que responde en `/api/estado` del mismo
-dominio del panel. No hay Worker aparte, así que no hace falta wrangler: se
-despliega con un `git push`.
+Un único Worker sirve el panel (los ficheros de `publico/`) y atiende `/api/estado`
+en ese mismo dominio. Las peticiones que coinciden con un fichero estático se
+sirven antes de llegar al código; el resto pasa por `src/index.js`.
 
-`functions/` va en la raíz del repositorio, **no** dentro de `publico/`: Cloudflare
-Pages la busca ahí.
+No hace falta wrangler instalado: Cloudflare compila y despliega con cada `git push`.
 
-## Configuración en Cloudflare Pages
+## Configuración en Cloudflare
 
-1. Crear un proyecto de Pages conectado a este repositorio.
-   - Build command: *(vacío)*
-   - Build output directory: `publico`
-2. **Settings → Environment variables**, como secretos (en Production y Preview):
-   - `EMT_EMAIL`
-   - `EMT_PASSWORD`
-3. **Settings → Functions → KV namespace bindings**:
-   - Variable name `KV` → un namespace nuevo, por ejemplo `emt177-tokens`
+Lo que va en el repositorio (`wrangler.jsonc`) ya está puesto: la carpeta de assets
+y el binding `KV` al almacén `emt177-tokens`.
 
-El KV solo cachea el token de EMT. Sin él la app funciona igual, pero hace un login
-en cada petición.
+Lo único que hay que añadir a mano, una vez, son las credenciales, porque los
+secretos nunca se guardan en el repositorio. En el Worker, **Settings → Variables
+and Secrets**, de tipo *Secret*:
+
+- `EMT_EMAIL`
+- `EMT_PASSWORD`
+
+Después hay que volver a desplegar: un despliegue que ya existe no recoge las
+variables nuevas.
+
+El KV solo cachea el token de EMT. Sin él la app funcionaría igual, pero haría un
+login en cada petición.
 
 ## Comprobación
 
-    curl -s https://<tu-proyecto>.pages.dev/api/estado
+    curl -s https://emt177.esperance.workers.dev/api/estado
 
 Debe devolver un JSON con `ida.sale`, `ida.llega` y `vuelta`.
 
