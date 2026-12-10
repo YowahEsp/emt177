@@ -178,7 +178,9 @@ async function estadoParada(token, parada, rol) {
     rol,
     parada,
     estado: unicos.length ? "ok" : lejanos ? "lejano" : "sin_datos",
-    buses: unicos.slice(0, 2).map((b) => ({
+    // Tres: /a-tiempo puede necesitar saltar al siguiente autobus cuando
+    // al primero ya no se llega andando. El panel usa solo los dos primeros.
+    buses: unicos.slice(0, 3).map((b) => ({
       segundos: b.segundos,
       lejano: b.segundos > HORIZONTE,
       bus: b.bus,

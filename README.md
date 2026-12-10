@@ -28,11 +28,23 @@ Asturias y Paseo de la Dirección. Por eso Molina solo existe en el sentido de v
 
 Horario de la línea: de 6:00 a 23:05.
 
+## a tiempo
+
+En `/a-tiempo` vive una segunda pantalla, pensada para la salida del CEPA Tetuán:
+dice cuántos minutos quedan para salir andando y seguir cogiendo la tartana, y
+debajo, a qué hora llega la siguiente por si no se sale a tiempo.
+
+Usa el mismo dato que la mitad de *Vuelta* del panel: la parada 5804. El trayecto
+a pie está fijado en 8 minutos, en la constante `MINUTOS_ANDANDO`. Si no se llega
+al próximo autobús, la cifra se calcula sobre el siguiente, para que el número
+siempre sirva para decidir. Se actualiza cada 20 segundos.
+
 ## Estructura
 
     wrangler.jsonc            configuración del Worker: assets y binding de KV
     src/index.js              login, consulta a la API de EMT y normalización
     publico/index.html        el panel: una sola página, sin dependencias
+    publico/a-tiempo.html     la pantalla de salida, en /a-tiempo
     resolver_emt.py           utilidad suelta: lista el itinerario oficial de
                               cualquier línea con sus IDs de parada
 
