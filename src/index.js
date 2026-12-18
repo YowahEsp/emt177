@@ -1,13 +1,18 @@
 /**
- * Panel de la linea 177 (EMT Madrid).
+ * Autobuses de Tetuan (EMT Madrid).
  *
- * Un unico Worker sirve el panel (los ficheros de ./publico) y atiende
- * /api/estado en ese mismo dominio. El navegador nunca habla con un
- * tercer dominio, y no hace falta wrangler en local: se despliega solo
+ * Un unico Worker sirve las tres pantallas (los ficheros de ./publico) y
+ * atiende sus dos APIs en ese mismo dominio. El navegador nunca habla con
+ * un tercer dominio, y no hace falta wrangler en local: se despliega solo
  * con cada git push.
  *
- * Respuesta:
- *   { ts, ida: { sale: {...}, llega: {...} }, vuelta: {...} }
+ *   /            panel de la 177        -> /api/estado
+ *   /a-tiempo    salir hacia la 177     -> /api/estado
+ *   /time4ka     salir hacia 4 Caminos  -> /api/4caminos
+ *
+ * Respuestas:
+ *   /api/estado    { ts, ida: { sale, llega }, vuelta }
+ *   /api/4caminos  { ts, parada, lineas: { "124": {...}, "66": {...} } }
  *
  * El binding KV y la carpeta de assets se declaran en wrangler.jsonc.
  * Las credenciales van aparte, como secretos del Worker en el panel:
@@ -32,6 +37,13 @@ const PARADA_LLEGA = "5807";
 // parada solo existe en ese sentido.
 const PARADA_VUELTA = "5804";
 
+// --------------------------------------------------------------- time4Ka
+// Plaza de la Remonta, acera del sentido Cuatro Caminos. La misma parada
+// fisica sirve las dos lineas, asi que el paseo desde el CEPA es identico
+// para ambas y los dos margenes son directamente comparables.
+const PARADA_4C = "4147";
+const LINEAS_4C = ["124", "66"];
+
 // estimateArrive por encima de esto no es un tiempo, es un centinela.
 const CENTINELA = 3600;
 // Por encima de este horizonte el panel dice "+20 min" en vez de una cifra.
@@ -41,6 +53,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/estado") return estado(request, env);
+    if (url.pathname === "/api/4caminos") return cuatroCaminos(request, env);
     // Los assets se sirven antes de llegar aqui; esto es la red de
     // seguridad por si esa precedencia cambia.
     return env.ASSETS
@@ -72,6 +85,43 @@ async function estado(request, env) {
 
     return new Response(
       JSON.stringify({ ts: Date.now(), ida: { sale, llega }, vuelta }),
+      { headers: cabeceras }
+    );
+  } catch (e) {
+    return new Response(
+      JSON.stringify({ ts: Date.now(), error: String(e.message || e) }),
+      { status: 502, headers: cabeceras }
+    );
+  }
+}
+
+async function cuatroCaminos(request, env) {
+  const cabeceras = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+  };
+
+  if (request.method !== "GET") {
+    return new Response(JSON.stringify({ error: "metodo no permitido" }), {
+      status: 405,
+      headers: cabeceras,
+    });
+  }
+
+  try {
+    const token = await obtenerToken(env);
+
+    // Una peticion por linea sobre la misma parada. Son dos cada 20 s:
+    // muy lejos del cupo diario de 20.000 de la cuenta.
+    const respuestas = await Promise.all(
+      LINEAS_4C.map((l) => estadoParada(token, PARADA_4C, l, l))
+    );
+
+    const lineas = {};
+    LINEAS_4C.forEach((l, i) => (lineas[l] = respuestas[i]));
+
+    return new Response(
+      JSON.stringify({ ts: Date.now(), parada: PARADA_4C, lineas }),
       { headers: cabeceras }
     );
   } catch (e) {
@@ -125,8 +175,10 @@ async function obtenerToken(env) {
 
 // ------------------------------------------------------------------ API
 
-async function estadoParada(token, parada, rol) {
-  const url = `${BASE}/v3/transport/busemtmad/stops/${parada}/arrives/${LINEA}/`;
+// `linea` por defecto es la 177: las tres llamadas del panel se quedan
+// como estaban y time4Ka pasa la suya.
+async function estadoParada(token, parada, rol, linea = LINEA) {
+  const url = `${BASE}/v3/transport/busemtmad/stops/${parada}/arrives/${linea}/`;
   const r = await fetch(url, {
     method: "POST",
     headers: { accessToken: token, "Content-Type": "application/json" },
@@ -139,7 +191,7 @@ async function estadoParada(token, parada, rol) {
     }),
   });
 
-  if (!r.ok) return { rol, parada, estado: "error_api", buses: [] };
+  if (!r.ok) return { rol, parada, linea, estado: "error_api", buses: [] };
 
   const j = await r.json();
   const bloque = (j.data && j.data[0]) || {};
@@ -156,7 +208,7 @@ async function estadoParada(token, parada, rol) {
         distancia: a.DistanceBus ?? a.busDistance ?? null,
       };
     })
-    .filter((b) => b.linea === LINEA || b.linea === "")
+    .filter((b) => b.linea === String(linea) || b.linea === "")
     .filter((b) => b.segundos !== null)
     .filter((b) => b.segundos < CENTINELA)
     .sort((a, b) => a.segundos - b.segundos);
@@ -177,6 +229,7 @@ async function estadoParada(token, parada, rol) {
   return {
     rol,
     parada,
+    linea,
     estado: unicos.length ? "ok" : lejanos ? "lejano" : "sin_datos",
     // Tres: /a-tiempo puede necesitar saltar al siguiente autobus cuando
     // al primero ya no se llega andando. El panel usa solo los dos primeros.

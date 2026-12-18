@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1B2A">
+<title>time4Ka</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='%237A4A55'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' fill='%23F4F6F8' text-anchor='middle'>4</text></svg>">
+<style>
+  /* Poppins Regular, recortada a ASCII imprimible mas los acentos del
+     castellano e incrustada: no se pide nada a ningun servidor externo. */
+  @font-face {
+    font-family: "Poppins";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url(data:font/woff2;base64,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) format("woff2");
+  }
+
+  :root {
+    /* Las nubes de Serenity Falls, repartidas: el tramo de arriba se queda
+       con la ciruela del cielo alto y el de abajo con el rosa del bajo.
+       Asi las dos mitades se distinguen sin salirse de la familia. */
+    --ciruela-alta: #4E323B;
+    --ciruela-baja: #7A4A55;
+    --rosa-alto: #8E5560;
+    --rosa-bajo: #AE5569;
+    --tinta: #0E1B2A;
+    --marfil: #F4F6F8;
+    --tenue: rgba(255, 255, 255, .82);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--tinta);
+    color: var(--marfil);
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    display: grid;
+    grid-template-rows: auto 1fr 1fr;
+    min-height: 100svh;
+  }
+
+  /* ----------------------------------------------------------- cabecera */
+
+  .marquesina {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .6rem clamp(.9rem, 4vw, 1.4rem) .7rem;
+    padding-top: calc(.6rem + env(safe-area-inset-top));
+    background: var(--tinta);
+  }
+  .marquesina h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 7vw, 2rem);
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.1;
+  }
+  .donde {
+    grid-column: 1 / -1;
+    margin: .15rem 0 0;
+    font-size: clamp(.78rem, 3.4vw, .95rem);
+    color: rgba(244, 246, 248, .55);
+  }
+  .sello {
+    font-size: clamp(.72rem, 3.1vw, .85rem);
+    color: rgba(244, 246, 248, .5);
+    white-space: nowrap;
+  }
+  body.rancio .sello { color: #FFC9C9; }
+
+  /* ------------------------------------------------------------- tramos */
+
+  .tramo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: clamp(.7rem, 3.5vw, 1.2rem);
+    min-height: 0;
+  }
+  .tramo--a {
+    background: linear-gradient(170deg, var(--ciruela-alta) 0%, var(--ciruela-baja) 100%);
+  }
+  .tramo--b {
+    background: linear-gradient(170deg, var(--rosa-alto) 0%, var(--rosa-bajo) 100%);
+    padding-bottom: calc(clamp(.7rem, 3.5vw, 1.2rem) + env(safe-area-inset-bottom));
+  }
+
+  /* El numero de linea va clavado en la esquina del tramo, no junto al
+     texto: asi no cambia de sitio cuando el bloque pasa de cifra a
+     mensaje, y el ojo lo encuentra siempre donde lo dejo. */
+  .linea {
+    position: absolute;
+    top: clamp(.7rem, 3.5vw, 1.2rem);
+    left: clamp(.9rem, 4vw, 1.4rem);
+    padding: .1em .55em .16em;
+    border-radius: .35em;
+    background: var(--marfil);
+    font-size: clamp(1.05rem, 4.8vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: .01em;
+  }
+  .cabeza {
+    font-size: clamp(1rem, 4.6vw, 1.35rem);
+    min-height: 1.4em;
+  }
+  .tramo--a .linea { color: #4E323B; }
+  .tramo--b .linea { color: #8E5560; }
+  .intro { margin: 0; color: var(--tenue); }
+
+  .cuenta {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: .22em;
+    line-height: 1;
+    margin: .04em 0 .02em;
+  }
+  .cuenta b {
+    font-weight: 400;
+    font-size: clamp(4rem, 26vw, 7.5rem);
+    letter-spacing: -.03em;
+  }
+  .cuenta span {
+    font-size: clamp(1.2rem, 6vw, 1.9rem);
+    letter-spacing: .01em;
+  }
+
+  /* Cuando no hay margen que dar, el hueco lo ocupa un mensaje. */
+  .cuenta.es-texto b {
+    font-size: clamp(1.7rem, 8.5vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .cuenta.es-texto span { display: none; }
+
+  .pie {
+    margin: 0;
+    font-size: clamp(.9rem, 4.1vw, 1.15rem);
+    color: var(--tenue);
+  }
+
+  /* Datos viejos: se apaga todo, para que no engane. */
+  body.rancio .linea,
+  body.rancio .cabeza,
+  body.rancio .cuenta,
+  body.rancio .pie { opacity: .35; }
+</style>
+</head>
+<body>
+
+<header class="marquesina">
+  <h1>time4Ka</h1>
+  <span class="sello" id="sello">conectando</span>
+  <p class="donde" id="donde">Plaza de la Remonta &middot; 9 min andando</p>
+</header>
+
+<section class="tramo tramo--a">
+  <span class="linea">124</span>
+  <div class="cabeza">
+    <p class="intro" id="intro124">sales en</p>
+  </div>
+  <div class="cuenta" id="cuenta124">
+    <b id="cifra124">&mdash;</b><span id="unidad124">min</span>
+  </div>
+  <p class="pie" id="pie124"></p>
+</section>
+
+<section class="tramo tramo--b">
+  <span class="linea">66</span>
+  <div class="cabeza">
+    <p class="intro" id="intro66">sales en</p>
+  </div>
+  <div class="cuenta" id="cuenta66">
+    <b id="cifra66">&mdash;</b><span id="unidad66">min</span>
+  </div>
+  <p class="pie" id="pie66"></p>
+</section>
+
+<script>
+const API = "/api/4caminos";
+const PERIODO = 20000;        // ms entre sondeos
+const MINUTOS_ANDANDO = 9;    // del CEPA Tetuan a la parada 4147
+const RANCIO = 70000;         // ms sin datos frescos antes de apagar
+const LINEAS = ["124", "66"];
+
+let estado = null, recibido = 0, temporizador = null;
+const horaFijada = new Map();
+
+const $ = (id) => document.getElementById(id);
+
+const hhmm = (f) => f.toLocaleTimeString("es-ES", {
+  hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid",
+});
+
+// Segundos que faltan de verdad: lo que dijo la API menos lo que ha
+// pasado desde que lo dijo.
+function restantes(bus) {
+  return Math.max(0, Math.round(bus.segundos - (Date.now() - recibido) / 1000));
+}
+
+// La hora se fija al recibirla y solo se recalcula si la estimacion se
+// mueve mas de 90 s, para que el numero no baile cada 20 segundos.
+function horaFija(clave, segundos) {
+  const previa = horaFijada.get(clave);
+  const nueva = new Date(Date.now() + segundos * 1000);
+  if (previa && Math.abs(previa - nueva) < 90000) return previa;
+  horaFijada.set(clave, nueva);
+  return nueva;
+}
+
+function cifra(l, valor, unidad) {
+  $("cuenta" + l).classList.remove("es-texto");
+  $("cifra" + l).textContent = valor;
+  $("unidad" + l).textContent = unidad;
+}
+
+function texto(l, t) {
+  $("cuenta" + l).classList.add("es-texto");
+  $("cifra" + l).textContent = t;
+}
+
+// La 66 y la 124 salen de esta parada de 6:07 a 23:37.
+function laNoche() {
+  const h = parseInt(new Date().toLocaleTimeString("es-ES",
+    { hour12: false, hour: "2-digit", timeZone: "Europe/Madrid" }), 10);
+  return h < 6 || h >= 23;
+}
+
+// Cada linea se pinta sola, con sus propios datos. Si una se queda sin
+// estimaciones o falla, la otra sigue dando su numero.
+function pintarLinea(l, datos) {
+  const buses = (datos && datos.buses) || [];
+
+  if (!buses.length) {
+    $("intro" + l).textContent = "";
+    texto(l, laNoche() ? "sin servicio" : "sin datos");
+    $("pie" + l).textContent = laNoche()
+      ? "pasa de 6:07 a 23:37"
+      : "se vuelve a mirar cada 20 segundos";
+    return;
+  }
+
+  // El primero al que todavia se llega andando. Si al proximo ya no da
+  // tiempo, el margen se calcula sobre el siguiente: asi la cifra de
+  // arriba siempre es tiempo que te queda sentado, nunca otra cosa.
+  const i = buses.findIndex(
+    (b) => Math.floor(restantes(b) / 60) - MINUTOS_ANDANDO >= 0
+  );
+
+  if (i === -1) {
+    // A ninguno de los anunciados se llega andando.
+    const ultimo = buses[buses.length - 1];
+    $("intro" + l).textContent = "";
+    texto(l, "no llegas");
+    $("pie" + l).textContent =
+      "el último anunciado, a las " + hhmm(horaFija(l + "u", ultimo.segundos));
+    return;
+  }
+
+  const elegido = buses[i];
+  const margen = Math.floor(restantes(elegido) / 60) - MINUTOS_ANDANDO;
+
+  if (margen === 0) {
+    $("intro" + l).textContent = "sales";
+    texto(l, "ahora mismo");
+  } else {
+    $("intro" + l).textContent = "sales en";
+    cifra(l, margen, "min");
+  }
+  $("pie" + l).textContent =
+    "pasa a las " + hhmm(horaFija(l + i, elegido.segundos));
+}
+
+function repintar() {
+  if (!estado) return;
+
+  const edad = Date.now() - recibido;
+  document.body.classList.toggle("rancio", edad > RANCIO);
+  $("sello").textContent = edad > RANCIO
+    ? "sin datos desde las " + hhmm(new Date(recibido))
+    : hhmm(new Date(recibido));
+
+  const lineas = estado.lineas || {};
+  LINEAS.forEach((l) => pintarLinea(l, lineas[l]));
+}
+
+async function sondear() {
+  try {
+    const r = await fetch(API, { cache: "no-store" });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    estado = j;
+    recibido = Date.now();
+    repintar();
+  } catch (e) {
+    if (!estado) {
+      $("sello").textContent = "sin conexión";
+      LINEAS.forEach((l) => {
+        $("intro" + l).textContent = "";
+        texto(l, "sin conexión");
+        $("pie" + l).textContent = "reintentando";
+      });
+    } else {
+      repintar();
+    }
+  }
+}
+
+function arrancar() {
+  clearInterval(temporizador);
+  sondear();
+  temporizador = setInterval(sondear, PERIODO);
+}
+
+// El reloj corre entre sondeos; la cifra solo cambia al minuto.
+setInterval(repintar, 1000);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearInterval(temporizador);
+  else { horaFijada.clear(); arrancar(); }
+});
+
+arrancar();
+</script>
+</body>
+</html>

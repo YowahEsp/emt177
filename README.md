@@ -4,9 +4,13 @@ Panel de tiempos de la línea 177 de la EMT de Madrid, pensado para consultarlo
 desde el móvil.
 
 El color del panel viene del cielo de la portada de *Serenity Falls*, de C. J.
-Tudor, muestreado directamente de la imagen. La cabecera va en Poppins Thin,
-recortada a los caracteres que usa e incrustada en el propio HTML: la página no
-pide nada a ningún servidor externo, ni fuentes ni scripts.
+Tudor, muestreado directamente de la imagen. Todo va en Poppins Regular,
+recortada e incrustada en el propio HTML: las páginas no piden nada a ningún
+servidor externo, ni fuentes ni scripts.
+
+El repositorio aloja tres pantallas: el panel de la 177, `/a-tiempo` y
+`/time4ka`. Comparten Worker, credenciales y almacén de tokens, pero cada una
+tiene su propio HTML y su propia lógica.
 
 Hermano de [emt44](https://github.com/yowahesp/emt44), pero **independiente**: su
 propio repositorio, su propio proyecto de Cloudflare y sus propias credenciales.
@@ -39,18 +43,42 @@ a pie está fijado en 8 minutos, en la constante `MINUTOS_ANDANDO`. Si no se lle
 al próximo autobús, la cifra se calcula sobre el siguiente, para que el número
 siempre sirva para decidir. Se actualiza cada 20 segundos.
 
+## time4Ka
+
+En `/time4ka` vive la tercera pantalla: cuánto queda para salir del CEPA y coger
+un autobús **hacia Cuatro Caminos**.
+
+A diferencia de las otras dos, mira dos líneas. Las dos salen de la misma parada
+—Plaza de la Remonta, `4147`, acera del sentido Cuatro Caminos— así que el paseo
+desde el CEPA es idéntico para ambas y los dos márgenes son directamente
+comparables: el número mayor manda.
+
+- **124** — Glorieta de Cuatro Caminos – Lacoma
+- **66** — Glorieta de Cuatro Caminos – Fuencarral
+
+Cada mitad de la pantalla es independiente: si una línea se queda sin
+estimaciones o falla, la otra sigue dando su número. La cifra grande es siempre
+*minutos que te quedan sentado*, nunca el tiempo del autobús; cuando a ninguno de
+los anunciados se llega andando, el bloque dice «no llegas» en vez de enseñar una
+cifra que no significaría lo mismo.
+
+El trayecto a pie está fijado en 9 minutos, en `MINUTOS_ANDANDO`. Se actualiza
+cada 20 segundos. Ambas líneas pasan por esa parada de 6:07 a 23:37.
+
 ## Estructura
 
     wrangler.jsonc            configuración del Worker: assets y binding de KV
     src/index.js              login, consulta a la API de EMT y normalización
     publico/index.html        el panel: una sola página, sin dependencias
-    publico/a-tiempo.html     la pantalla de salida, en /a-tiempo
+    publico/a-tiempo.html     la pantalla de salida hacia la 177, en /a-tiempo
+    publico/time4ka.html      la pantalla hacia Cuatro Caminos, en /time4ka
     resolver_emt.py           utilidad suelta: lista el itinerario oficial de
                               cualquier línea con sus IDs de parada
 
-Un único Worker sirve el panel (los ficheros de `publico/`) y atiende `/api/estado`
-en ese mismo dominio. Las peticiones que coinciden con un fichero estático se
-sirven antes de llegar al código; el resto pasa por `src/index.js`.
+Un único Worker sirve las tres pantallas (los ficheros de `publico/`) y atiende
+`/api/estado` y `/api/4caminos` en ese mismo dominio. Las peticiones que coinciden
+con un fichero estático se sirven antes de llegar al código; el resto pasa por
+`src/index.js`.
 
 No hace falta wrangler instalado: Cloudflare compila y despliega con cada `git push`.
 
@@ -75,8 +103,10 @@ login en cada petición.
 ## Comprobación
 
     curl -s https://emt177.esperance.workers.dev/api/estado
+    curl -s https://emt177.esperance.workers.dev/api/4caminos
 
-Debe devolver un JSON con `ida.sale`, `ida.llega` y `vuelta`.
+El primero debe devolver un JSON con `ida.sale`, `ida.llega` y `vuelta`; el
+segundo, `lineas["124"]` y `lineas["66"]` sobre la parada `4147`.
 
 ## Fuente de datos
 
