@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1B2A">
 <title>time4Ka</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='%237A4A55'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' fill='%23F4F6F8' text-anchor='middle'>4</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='%2318544F'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' fill='%23F4F6F8' text-anchor='middle'>4</text></svg>">
 <style>
   /* Poppins Regular, recortada a ASCII imprimible mas los acentos del
      castellano e incrustada: no se pide nada a ningun servidor externo. */
@@ -19,16 +19,18 @@
   }
 
   :root {
-    /* Las nubes de Serenity Falls, repartidas: el tramo de arriba se queda
-       con la ciruela del cielo alto y el de abajo con el rosa del bajo.
-       Asi las dos mitades se distinguen sin salirse de la familia. */
-    --ciruela-alta: #4E323B;
-    --ciruela-baja: #7A4A55;
-    --rosa-alto: #8E5560;
-    --rosa-bajo: #AE5569;
+    /* Aguamarina oscuro, para no confundirla de un vistazo con la tartana,
+       que va en los rosas de Serenity Falls. Mismo degradado que alli: el
+       tramo de arriba se queda con los tonos hondos y el de abajo con los
+       claros, para que las dos mitades se distingan entre si.
+       Los cuatro tonos pasan de 4,5:1 contra el marfil del texto. */
+    --agua-fondo: #0E383A;
+    --agua-media: #18544F;
+    --agua-clara: #19605C;
+    --agua-viva: #226F6A;
     --tinta: #0E1B2A;
     --marfil: #F4F6F8;
-    --tenue: rgba(255, 255, 255, .82);
+    --tenue: rgba(255, 255, 255, .90);
   }
 
   * { box-sizing: border-box; }
@@ -95,10 +97,10 @@
     min-height: 0;
   }
   .tramo--a {
-    background: linear-gradient(170deg, var(--ciruela-alta) 0%, var(--ciruela-baja) 100%);
+    background: linear-gradient(170deg, var(--agua-fondo) 0%, var(--agua-media) 100%);
   }
   .tramo--b {
-    background: linear-gradient(170deg, var(--rosa-alto) 0%, var(--rosa-bajo) 100%);
+    background: linear-gradient(170deg, var(--agua-clara) 0%, var(--agua-viva) 100%);
     padding-bottom: calc(clamp(.7rem, 3.5vw, 1.2rem) + env(safe-area-inset-bottom));
   }
 
@@ -120,8 +122,8 @@
     font-size: clamp(1rem, 4.6vw, 1.35rem);
     min-height: 1.4em;
   }
-  .tramo--a .linea { color: #4E323B; }
-  .tramo--b .linea { color: #8E5560; }
+  .tramo--a .linea { color: #0E383A; }
+  .tramo--b .linea { color: #19605C; }
   .intro { margin: 0; color: var(--tenue); }
 
   .cuenta {

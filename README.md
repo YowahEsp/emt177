@@ -10,7 +10,9 @@ servidor externo, ni fuentes ni scripts.
 
 El repositorio aloja tres pantallas: el panel de la 177, `/a-tiempo` y
 `/time4ka`. Comparten Worker, credenciales y almacén de tokens, pero cada una
-tiene su propio HTML y su propia lógica.
+tiene su propio HTML y su propia lógica. Las dos de la 177 van en los rosas de
+la portada; `/time4ka` va en aguamarina oscuro, para no confundirlas de un
+vistazo al abrir el móvil.
 
 Hermano de [emt44](https://github.com/yowahesp/emt44), pero **independiente**: su
 propio repositorio, su propio proyecto de Cloudflare y sus propias credenciales.
@@ -64,6 +66,11 @@ cifra que no significaría lo mismo.
 
 El trayecto a pie está fijado en 9 minutos, en `MINUTOS_ANDANDO`. Se actualiza
 cada 20 segundos. Ambas líneas pasan por esa parada de 6:07 a 23:37.
+
+El orden de los bloques es fijo —la 124 arriba y la 66 abajo— a propósito: el
+color va pegado a la línea y los datos entran cada 20 segundos, así que un orden
+dependiente de ellos haría saltar las mitades de sitio mientras se mira la
+pantalla. Los cuatro tonos del degradado pasan de 4,5:1 contra el texto.
 
 ## Estructura
 
