@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E1B2A">
 <title>time4Ka</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='%2318544F'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' fill='%23F4F6F8' text-anchor='middle'>4</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='13' fill='%231C625E'/><text x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-size='40' fill='%23F4F6F8' text-anchor='middle'>4</text></svg>">
 <style>
   /* Poppins Regular, recortada a ASCII imprimible mas los acentos del
      castellano e incrustada: no se pide nada a ningun servidor externo. */
@@ -24,13 +24,15 @@
        tramo de arriba se queda con los tonos hondos y el de abajo con los
        claros, para que las dos mitades se distingan entre si.
        Los cuatro tonos pasan de 4,5:1 contra el marfil del texto. */
-    --agua-fondo: #0E383A;
-    --agua-media: #18544F;
-    --agua-clara: #19605C;
-    --agua-viva: #226F6A;
+    --agua-fondo: #165150;
+    --agua-media: #1C625E;
+    --agua-clara: #23736E;
+    --agua-viva: #287C75;
     --tinta: #0E1B2A;
     --marfil: #F4F6F8;
-    --tenue: rgba(255, 255, 255, .90);
+    /* Con el aguamarina ya aclarado no sobra contraste para atenuar el
+       texto pequeno: la jerarquia la hace el tamano, no la transparencia. */
+    --tenue: var(--marfil);
   }
 
   * { box-sizing: border-box; }
@@ -122,8 +124,8 @@
     font-size: clamp(1rem, 4.6vw, 1.35rem);
     min-height: 1.4em;
   }
-  .tramo--a .linea { color: #0E383A; }
-  .tramo--b .linea { color: #19605C; }
+  .tramo--a .linea { color: #165150; }
+  .tramo--b .linea { color: #23736E; }
   .intro { margin: 0; color: var(--tenue); }
 
   .cuenta {
